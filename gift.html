@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بحبك يا ماما 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="hearts"></div>
+<main class="page page2">
+  <h2 class="title">بحبك يا ماما 💖</h2>
+
+  <!-- غيّر أسماء الصور هنا (حطها في فولدر images) -->
+  <section class="grid">
+    <div class="card"><span class="ph">🌸</span><img src="./img/WhatsApp Image 2026-12-02 at 12.01.30 AM.jpeg" alt="" onerror="this.style.display='none'"><div class="cap">بحبك يا ماما 💗</div></div>
+    <div class="card"><span class="ph">🌷</span><img src="./img/WhatsApp Image 2026-12-02 at 12.00.09 AM.jpeg" alt="" onerror="this.style.display='none'"><div class="cap">بحبك يا ماما 💗</div></div>
+    <div class="card"><span class="ph">🌺</span><img src="./img/WhatsApp Image 2026-12-01 at 11.59.27 PM.jpeg" alt="" onerror="this.style.display='none'"><div class="cap">بحبك يا ماما 💗</div></div>
+    <div class="card"><span class="ph">🌹</span><img src="./img/WhatsApp Image 2026-12-01 at 11.58.39 PM.jpeg" alt="" onerror="this.style.display='none'"><div class="cap">بحبك يا ماما 💗</div></div>
+    <div class="card"><span class="ph">🌸</span><img src="./img/WhatsApp Image 2026-12-01 at 11.56.38 PM.jpeg" alt="" onerror="this.style.display='none'"><div class="cap">بحبك يا ماما 💗</div></div>
+    <div class="card"><span class="ph">🌷</span><img src="./img/WhatsApp Image 2026-12-01 at 11.56.38 PM (2).jpeg" alt="" onerror="this.style.display='none'"><div class="cap">بحبك يا ماما 💗</div></div>
+  </section>
+
+  <div class="frame msg-frame">
+    <div class="frame-inner">
+      <span class="fl tl">🌸</span><span class="fl tr">🌷</span>
+      <span class="fl bl">🌺</span><span class="fl br">🌸</span>
+      <span class="fl tm">🌷</span><span class="fl bm">🌹</span>
+      <p class="msg">كل سنه وانتي جنبي يا امي و ربنا م يحرمني منك ابداً عارف اني تعبك معايا في كل حاجه والله و دايما قارفك بس بحبك جدا جدا ومتصورش يوم تكوني مش معانا في ربنا يبركلنا في عمرك و تفرحي بينا علي طول و بجد انا اسف جدا لما بقعد مكلمكيش او اتلهي و معرفش ارد عليك بس بجد بيبقى غصبن عني مش عايزك تزعلي مني ابدا و عايزك تعرفي اني بجد بحبك اوي ربنا يخليكي لينا 💖</p>
+    </div>
+  </div>
+</main>
+
+<audio id="song" src="./New folder/WhatsApp Audio 2026-12-02 at 12.08.50 AM.mpeg" loop preload="auto"></audio>
+<button class="music" id="musicBtn" aria-label="تشغيل / إيقاف الأغنية">🎵</button>
+
+<script src="./js/hearts.js"></script>
+<script>
+(function(){
+  var a=document.getElementById('song'),b=document.getElementById('musicBtn');
+  function start(){a.play().then(function(){b.textContent='🎵';cleanup()}).catch(function(){})}
+  function cleanup(){['click','touchstart','pointerdown','keydown'].forEach(function(e){document.removeEventListener(e,start)})}
+  // محاولة التشغيل أول ما الصفحة تفتح
+  a.play().then(cleanup).catch(function(){
+    // لو المتصفح منع التشغيل التلقائي، يشتغل مع أول لمسة
+    ['click','touchstart','pointerdown','keydown'].forEach(function(e){document.addEventListener(e,start)});
+  });
+  ['click','touchstart','pointerdown','keydown'].forEach(function(e){document.addEventListener(e,start)});
+  b.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    if(a.paused){a.play();b.textContent='🎵'}else{a.pause();b.textContent='🔇'}
+  });
+})();
+</script>
+</body>
+</html>
